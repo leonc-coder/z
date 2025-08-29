@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>七夕通关物语完整版</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffcfe0 0%, #c9b6f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+            overflow: hidden;
+            position: relative;
+            border: 3px solid #ff9ecb;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff9ecb 0%, #ff6eb4 100%);
+            padding: 25px;
+            text-align: center;
+            color: white;
+            position: relative;
+            border-bottom: 3px dotted white;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-shadow: 2px 2px 0px #ff4a9c;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .cute-sticker {
+            position: absolute;
+            font-size: 30px;
+            top: 10px;
+            right: 20px;
+            transform: rotate(15deg);
+            animation: bounce 2s infinite;
+        }
+        
+        .progress-container {
+            height: 12px;
+            background: #ffe6f2;
+            width: 100%;
+            border-radius: 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, #ff7eb3, #ff4a9c);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 0;
+        }
+        
+        .page {
+            padding: 30px;
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .question {
+            font-size: 18px;
+            color: #ff4a9c;
+            margin-bottom: 20px;
+            font-weight: 500;
+            line-height: 1.5;
+            background: #fff6fa;
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px dashed #ff9ecb;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .option {
+            padding: 15px;
+            background: #fff6fa;
+            border: 2px solid #ffcfe0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            background: #ffe6f2;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(255, 158, 203, 0.3);
+        }
+        
+        .option.selected {
+            background: #ff9ecb;
+            border-color: #ff7eb3;
+            color: white;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #ff7eb3, #ff4a9c);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 126, 179, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 126, 179, 0.6);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ffcfe0;
+            border-radius: 15px;
+            font-size: 16px;
+            margin-bottom: 25px;
+            transition: border-color 0.3s;
+            background: #fff6fa;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #ff7eb3;
+        }
+        
+        .story-part {
+            background: #fff6fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 2px dashed #ff9ecb;
+            text-align: center;
+        }
+        
+        .story-part h3 {
+            color: #ff4a9c;
+            margin-bottom: 10px;
+        }
+        
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .star {
+            color: #ffce47;
+            font-size: 24px;
+        }
+        
+        .final-page {
+            text-align: center;
+            padding: 40px 30px;
+        }
+        
+        .final-page i {
+            font-size: 60px;
+            color: #ff4a9c;
+            margin-bottom: 20px;
+        }
+        
+        .final-page h2 {
+            color: #ff4a9c;
+            margin-bottom: 15px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(15deg); }
+            50% { transform: translateY(-10px) rotate(15deg); }
+        }
+        
+        .page-indicator {
+            text-align: center;
+            color: #ff7eb3;
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff6eb4;
+            opacity: 0;
+            animation: fall 5s linear infinite;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(500px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .emoji {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        
+        .cute-text {
+            color: #ff4a9c;
+            font-weight: bold;
+            text-shadow: 1px 1px 0px white;
+        }
+        
+        .story-image {
+            width: 100px;
+            height: 100px;
+            margin: 15px auto;
+            background: #ffe6f2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            border: 3px solid #ff9ecb;
+        }
+        
+        .password-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .password-input {
+            font-size: 18px;
+            padding: 10px;
+            border: 2px solid #ff9ecb;
+            border-radius: 10px;
+            width: 200px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .hint {
+            font-size: 14px;
+            color: #ff7eb3;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>七夕通关物语完整版 💖</h1>
+            <p>完成所有问题，解锁甜蜜故事 ✨</p>
+            <div class="cute-sticker">🎮💖🎯</div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+        
+        <div class="hearts" id="hearts"></div>
+        
+        <!-- 第1页 -->
+        <div class="page active" id="page1">
+            <div class="page-indicator">第 1 题（共 15 题）</div>
+            <div class="question">1. 我最喜欢的射手是那一只？</div>
+            <div class="options">
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🏹</span> 公孙璃</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🎯</span> 孙尚香</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🔫</span> 狄仁杰</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🎯</span> 百里守约</div>
+            </div>
+            <button class="btn" onclick="nextPage(1)">下一题 💕</button>
+        </div>
+        
+        <!-- 第2页 -->
+        <div class="page" id="page2">
+            <div class="page-indicator">第 2 题（共 15 题）</div>
+            <div class="question">2. 我那一只英雄拿了小国标？</div>
+            <div class="options">
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🦅</span> 玛玛哈哈</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🔮</span> 原流珠子</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">⚔️</span> 吕布</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🎯</span> 孙尚香</div>
+            </div>
+            <button class="btn" onclick="nextPage(2)">下一题 💕</button>
+        </div>
+        
+        <!-- 第3页 -->
+        <div class="page" id="page3">
+            <div class="page-indicator">第 3 题（共 15 题）</div>
+            <div class="question">3. 我最常玩的路是那一条？</div>
+            <div class="options">
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🌀</span> 中路</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🎯</span> 绝育路</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🚿</span> 沐浴露</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🌲</span> 打野</div>
+            </div>
+            <button class="btn" onclick="nextPage(3)">下一题 💕</button>
+        </div>
+        
+        <!-- 第4页 -->
+        <div class="page" id="page4">
+            <div class="page-indicator">第 4 题（共 15 题）</div>
+            <div class="question">4. 你最喜欢那几只英雄？</div>
+            <div class="options">
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🌙</span> 嫦娥</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🌊</span> 海月</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🔥</span> 火舞</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🦌</span> 瑶</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">✨</span> 以上皆是</div>
+            </div>
+            <button class="btn" onclick="nextPage(4)">下一题 💕</button>
+        </div>
+        
+        <!-- 第5页 -->
+        <div class="page" id="page5">
+            <div class="page-indicator">第 5 题（共 15 题）</div>
+            <div class="question">5. 我尚未拥有那个皮肤？</div>
+            <div class="options">
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🌸</span> 花合斗</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">👰</span> 挚爱新娘</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🦊</span> 清丘九尾</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🧦</span> 宝宝穿黑丝</div>
+            </div>
+            <button class="btn" onclick="nextPage(5)">完成第一部分 ✨</button>
+        </div>
+        
+        <!-- 第一部分完成 -->
+        <div class="page" id="story1">
+            <div class="page-indicator">恭喜完成第一部分！🎉</div>
+            <div class="story-part">
+                <div class="story-image">💘</div>
+                <h3>通关物语 10207.7 💖</h3>
+                <p>宝宝好厉害呀！已经完成了第一部分的问题啦～</p>
+                <p>这是我们爱情故事的第一章，记录了我们最初的相遇和心动时刻</p>
+                <p>继续加油哦～后面还有更多有趣的问题等着你呢！✨</p>
+                <div class="stars">
+                    <i class="fas fa-star star"></i>
+                    <i class="fas fa-star star"></i>
+                    <i class="fas fa-star star"></i>
+                    <i class="fas fa-star star"></i>
+                    <i class="fas fa-star star"></i>
+                </div>
+            </div>
+            <button class="btn" onclick="nextPage('story1')">继续挑战 💪</button>
+        </div>
+        
+        <!-- 第6页 -->
+        <div class="page" id="page6">
+            <div class="page-indicator">第 6 题（共 15 题）</div>
+            <div class="question">6. 以下那首歌是我喜欢听的？</div>
+            <div class="options">
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🎵</span> 瞬</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🎶</span> 零距离的思念</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🎧</span> 失控</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">📻</span> 爱你没差</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">✨</span> 以上皆是</div>
+            </div>
+            <button class="btn" onclick="nextPage(6)">下一题 💕</button>
+        </div>
+        
+        <!-- 第7页 -->
+        <div class="page" id="page7">
+            <div class="page-indicator">第 7 题（共 15 题）</div>
+            <div class="question">7. 你是什么系的人？</div>
+            <div class="options">
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🤪</span> 抽象系</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">😈</span> 魔童系</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🍬</span> 甜妹系</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">💞</span> 心系于我</div>
+            </div>
+            <button class="btn" onclick="nextPage(7)">下一题 💕</button>
+        </div>
+        
+        <!-- 第8页 -->
+        <div class="page" id="page8">
+            <div class="page-indicator">第 8 题（共 15 题）</div>
+            <div class="question">8. 你最喜欢的妆容是什么？</div>
+            <div class="options">
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🍬</span> 甜妹妆容</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">😈</span> 魅系妆容</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🦊</span> 狐系妆容</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">👁️</span> 卡姿兰大眼睛</div>
+            </div>
+            <button class="btn" onclick="nextPage(8)">下一题 💕</button>
+        </div>
+        
+        <!-- 第9页 -->
+        <div class="page" id="page9">
+            <div class="page-indicator">第 9 题（共 15 题）</div>
+            <div class="question">9. 直至目前为止，我们抖音续火化的天数是多少？</div>
+            <div class="options">
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🔥</span> 138</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🔥</span> 250</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🔥</span> 520</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🔥</span> 1314</div>
+            </div>
+            <button class="btn" onclick="nextPage(9)">下一题 💕</button>
+        </div>
+        
+        <!-- 第10页 -->
+        <div class="page" id="page10">
+            <div class="page-indicator">第 10 题（共 15 题）</div>
+            <div class="question">10. 你最喜欢的男生是那个？</div>
+            <div class="options">
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🎬</span> 白敬亭</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🎭</span> 敖瑞鹏</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">🎥</span> 基努里维斯</div>
+                <div class="option" onclick="selectOption(this)"><span class="emoji">💖</span> 我</div>
+            </div>
+            <button class="btn" onclick="nextPage(10)">完成第二部分 ✨</button>
+        </div>
+        
+        <!-- 第二部分完成 -->
+        <div class="page" id="story2">
+            <div class="page-indicator">恭喜完成第二部分！🎉</div>
+            <div class="story-part">
+                <div class="story-image">💌</div>
+                <h3>通关物语 520 💖</h3>
+                <p>哇！宝宝太棒了，已经完成第二部分啦～</p>
+                <p>这是我们爱情故事的第二章，记录了我们相知相爱的甜蜜时光</p>
+                <p>继续前进，完成最后的挑战吧！✨</p>
+                <div class="stars">
+                    <i class="fas fa-star star"></i>
+                    <i class="fas fa-star star"></i>
+                    <i class="fas fa-star star"></i>
+                    <i class="fas fa-star star"></i>
+                    <i class="fas fa-star star"></i>
+                </div>
+            </div>
+            <button class="btn" onclick="nextPage('story2')">继续挑战 💪</button>
+        </div>
+        
+        <!-- 第11页 -->
+        <div class="page" id="page11">
+            <div class="page-indicator">第 11 题（共 15 题）</div>
+            <div class="question">11. 请分别打出年年的出生日期和带回家的那一天（xx·xx·xxxx 日·月·年）</div>
+            <input type="text" class="input-field" id="answer11" placeholder="请输入答案">
+            <button class="btn" onclick="nextPage(11)">下一题 💕</button>
+        </div>
+        
+        <!-- 第12页 -->
+        <div class="page" id="page12">
+            <div class="page-indicator">第 12 题（共 15 题）</div>
+            <div class="question">12. 请打出我们在一起的第一天（xx·xx·xxxx 日·月·年）</div>
+            <input type="text" class="input-field" id="answer12" placeholder="请输入答案">
+            <button class="btn" onclick="nextPage(12)">下一题 💕</button>
+        </div>
+        
+        <!-- 第13页 -->
+        <div class="page" id="page13">
+            <div class="page-indicator">第 13 题（共 15 题）</div>
+            <div class="question">13. 请打出我们在游戏里绑定关系的第一天（xx·xx·xxxx 日·月·年）</div>
+            <input type="text" class="input-field" id="answer13" placeholder="请输入答案">
+            <button class="btn" onclick="nextPage(13)">下一题 💕</button>
+        </div>
+        
+        <!-- 第14页 -->
+        <div class="page" id="page14">
+            <div class="page-indicator">第 14 题（共 15 题）</div>
+            <div class="question">14. 请计算出7x4是多少</div>
+            <input type="text" class="input-field" id="answer14" placeholder="请输入答案">
+            <button class="btn" onclick="nextPage(14)">下一题 💕</button>
+        </div>
+        
+        <!-- 第15页 -->
+        <div class="page" id="page15">
+            <div class="page-indicator">第 15 题（共 15 题）</div>
+            <div class="question">15. 请计算出我们生日的总和</div>
+            <input type="text" class="input-field" id="answer15" placeholder="请输入答案">
+            <button class="btn" onclick="nextPage(15)">完成第三部分 ✨</button>
+        </div>
+        
+        <!-- 第三部分完成 -->
+        <div class="page" id="story3">
+            <div class="page-indicator">恭喜完成第三部分！🎉</div>
+            <div class="story-part">
+                <div class="story-image">🎊</div>
+                <h3>通关物语 Xue 💖</h3>
+                <p>太厉害了！宝宝已经完成所有问题了～</p>
+                <p>这是我们爱情故事的第三章，记录了我们共同经历的点点滴滴</p>
+                <p>现在请输入最终的通关密码，完成全部挑战吧！✨</p>
+                <div class="stars">
+                    <i class="fas fa-star star"></i>
+                    <i class="fas fa-star star"></i>
+                    <i class="fas fa-star star"></i>
+                    <i class="fas fa-star star"></i>
+                    <i class="fas fa-star star"></i>
+                </div>
+            </div>
+            <button class="btn" onclick="nextPage('story3')">输入通关密码 🔒</button>
+        </div>
+        
+        <!-- 密码输入页 -->
+        <div class="page" id="passwordPage">
+            <div class="page-indicator">最终关卡 🔓</div>
+            <div class="story-part">
+                <div class="story-image">🔑</div>
+                <h3>请输入通关密码</h3>
+                <p>结合前面三段通关物语，输入完整的通关密码</p>
+                <div class="password-container">
+                    <input type="text" class="password-input" id="finalPassword" placeholder="输入通关密码">
+                    <button class="btn" onclick="checkFinalPassword()">提交 ✨</button>
+                    <div class="hint">提示：三段通关物语组合而成</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 最终完成页 -->
+        <div class="page final-page" id="finalPage">
+            <i class="fas fa-heart"></i>
+            <h2>宝宝真厉害！全部问题都答对了！🎉</h2>
+            <p>感谢你的参与，如果想有什么改进可以和我说</p>
+            <p>完成后记得截图并发给我奖励会稍后发放！💖</p>
+            <div class="stars">
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+            </div>
+            <div class="story-part">
+                <h3>七夕快乐！💕</h3>
+                <p>愿我们的爱情像牛郎织女一样，经得起时间的考验</p>
+                <p>但又比他们更幸福，能够天天在一起！✨</p>
+            </div>
+            <button class="btn" onclick="resetGame()">再玩一次 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 15;
+        const correctAnswers = {
+            1: "公孙璃",
+            2: "孙尚香", 
+            3: "绝育路",
+            4: "以上皆是",
+            5: "宝宝穿黑丝",
+            6: "以上皆是",
+            7: "心系于我",
+            8: "狐系妆容",
+            9: "138",
+            10: "我",
+            11: "07·04·2025·24·06·2025",
+            12: "26.12.2024",
+            13: "22/11/2024",
+            14: "28",
+            15: "23254009"
+        };
+        
+        // 更新进度条
+        function updateProgress() {
+            const progress = (currentPage / totalPages) * 100;
+            document.getElementById('progress').style.width = `${progress}%`;
+        }
+        
+        // 选择选项
+        function selectOption(element) {
+            // 移除之前的选择
+            const options = element.parentElement.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            // 添加新选择
+            element.classList.add('selected');
+        }
+        
+        // 下一页
+        function nextPage(pageNum) {
+            // 检查是否已选择答案或输入答案
+            if (pageNum <= 10) {
+                const selected = document.querySelector(`#page${pageNum} .option.selected`);
+                if (!selected) {
+                    alert('请选择一个选项哦～');
+                    return;
+                }
+                
+                // 验证答案是否正确
+                if (selected.textContent.trim().indexOf(correctAnswers[pageNum]) === -1) {
+                    alert('答案不对哦，再想想吧～');
+                    return;
+                }
+            } else if (pageNum <= 15) {
+                const answer = document.getElementById(`answer${pageNum}`).value;
+                if (!answer) {
+                    alert('请填写答案哦～');
+                    return;
+                }
+                
+                // 验证答案是否正确
+                if (answer !== correctAnswers[pageNum]) {
+                    alert('答案不对哦，再想想吧～');
+                    return;
+                }
+            }
+            
+            // 隐藏当前页
+            if (pageNum === 'story1') {
+                document.getElementById('story1').classList.remove('active');
+                document.getElementById('page6').classList.add('active');
+                currentPage = 6;
+            } else if (pageNum === 'story2') {
+                document.getElementById('story2').classList.remove('active');
+                document.getElementById('page11').classList.add('active');
+                currentPage = 11;
+            } else if (pageNum === 'story3') {
+                document.getElementById('story3').classList.remove('active');
+                document.getElementById('passwordPage').classList.add('active');
+            } else {
+                document.getElementById(`page${pageNum}`).classList.remove('active');
+                
+                // 显示下一页或故事页
+                if (pageNum === 5) {
+                    document.getElementById('story1').classList.add('active');
+                } else if (pageNum === 10) {
+                    document.getElementById('story2').classList.add('active');
+                } else if (pageNum === 15) {
+                    document.getElementById('story3').classList.add('active');
+                } else {
+                    currentPage = pageNum + 1;
+                    document.getElementById(`page${pageNum + 1}`).classList.add('active');
+                }
+            }
+            
+            updateProgress();
+        }
+        
+        // 检查最终密码
+        function checkFinalPassword() {
+            const password = document.getElementById('finalPassword').value;
+            if (password === '10207.7520Xue') {
+                document.getElementById('passwordPage').classList.remove('active');
+                document.getElementById('finalPage').classList.add('active');
+                createHearts();
+            } else {
+                alert('密码错误，请重新输入！');
+            }
+        }
+        
+        // 创建飘落的心形
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            heartsContainer.innerHTML = '';
+            
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('i');
+                heart.classList.add('heart', 'fas', 'fa-heart');
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // 重置游戏
+        function resetGame() {
+            currentPage = 1;
+            document.getElementById('finalPage').classList.remove('active');
+            document.getElementById('page1').classList.add('active');
+            
+            // 清除所有选择
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // 清除所有输入
+            for (let i = 11; i <= 15; i++) {
+                document.getElementById(`answer${i}`).value = '';
+            }
+            
+            document.getElementById('finalPassword').value = '';
+            
+            updateProgress();
+        }
+        
+        // 初始化进度条
+        updateProgress();
+        
+        // 初始创建一些心形
+        createHearts();
+    </script>
+</body>
+</html>
